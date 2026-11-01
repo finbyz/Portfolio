@@ -609,6 +609,7 @@ def get_holding_portfolios_for_script(script, company=None):
 	"""
 	Fetches all submitted 'Holding' portfolios for a given script and company.
 	"""
+	frappe.has_permission("Investment Portfolio", "read", throw=True)
 	if not script:
 		return []
 
@@ -653,6 +654,7 @@ def get_all_scripts():
 	"""
 	Returns list of scripts for autocomplete / selection in split rows.
 	"""
+	frappe.has_permission("Investment Portfolio", "read", throw=True)
 	return frappe.get_all("Script", fields=["name", "script_name"], order_by="script_name asc")
 
 
@@ -664,6 +666,7 @@ def execute_portfolio_split(portfolio, split_ratio, split_rows):
 	split_ratio: Float (e.g. 2 for 2:1 split)
 	split_rows: JSON array or list of objects: [{'script': ..., 'qty': ..., 'per_share_price': ..., 'amount': ...}]
 	"""
+	frappe.has_permission("Investment Portfolio", "write", portfolio, throw=True)
 	if not portfolio:
 		frappe.throw(_("Portfolio is required"))
 

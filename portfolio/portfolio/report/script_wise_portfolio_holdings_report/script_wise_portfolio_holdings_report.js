@@ -117,7 +117,7 @@ frappe.query_reports["Script-Wise Portfolio Holdings Report"] = {
 
 function open_split_dialog(script, company, report) {
 	frappe.call({
-		method: "portfolio.portfolio.report.scrip_wise_balance_statement.scrip_wise_balance_statement.get_holding_portfolios_for_script",
+		method: "portfolio.portfolio.report.script_wise_portfolio_holdings_report.script_wise_portfolio_holdings_report.get_holding_portfolios_for_script",
 		args: {
 			script: script,
 			company: company
@@ -137,7 +137,7 @@ function open_split_dialog(script, company, report) {
 
 			// Also fetch all scripts for dropdown in split rows
 			frappe.call({
-				method: "portfolio.portfolio.report.scrip_wise_balance_statement.scrip_wise_balance_statement.get_all_scripts",
+				method: "portfolio.portfolio.report.script_wise_portfolio_holdings_report.script_wise_portfolio_holdings_report.get_all_scripts",
 				callback: function (res) {
 					var all_scripts = res.message || [];
 					render_split_dialog(script, company, portfolios, all_scripts, report);
@@ -330,7 +330,7 @@ function render_split_dialog(current_script, company, portfolios, all_scripts, r
 				__("Are you sure you want to execute split on portfolio <b>{0}</b>? This will mark it as <b>Exited</b> and generate new <b>Holding</b> documents for each split row.", [selected_portfolio]),
 				function () {
 					frappe.call({
-						method: "portfolio.portfolio.report.scrip_wise_balance_statement.scrip_wise_balance_statement.execute_portfolio_split",
+						method: "portfolio.portfolio.report.script_wise_portfolio_holdings_report.script_wise_portfolio_holdings_report.execute_portfolio_split",
 						args: {
 							portfolio: selected_portfolio,
 							split_ratio: split_ratio,

@@ -352,6 +352,8 @@ class InvestmentPortfolio(Document):
 
 @frappe.whitelist()
 def create_exit(exit_price, exit_qty, exit_date, exit_amount, net_exit_amount, name, jv_of_exit=None):
+	frappe.has_permission("Journal Entry", "create", throw=True)
+	frappe.has_permission("Investment Portfolio", "write", name, throw=True)
 	doc = frappe.get_doc("Investment Portfolio", name)
 	if exit_price:
 		doc.exit_price = flt(exit_price)
@@ -391,6 +393,7 @@ def create_exit(exit_price, exit_qty, exit_date, exit_amount, net_exit_amount, n
  
 @frappe.whitelist()
 def get_bonus_scripts():
+	frappe.has_permission("Investment Portfolio", "read", throw=True)
 	return frappe.get_all(
 		"Investment Portfolio",
 		filters={"status": ["in", ["Holding", "Partially Exited"]], "pending_qty": [">", 0], "docstatus": 1},
@@ -401,6 +404,7 @@ def get_bonus_scripts():
 
 @frappe.whitelist()
 def get_holding_qty(script, date=None):
+	frappe.has_permission("Investment Portfolio", "read", throw=True)
 	filters = {"script": script, "status": ["in", ["Holding", "Partially Exited"]], "pending_qty": [">", 0], "docstatus": 1}
 	if date:
 		filters["posting_date"] = ["<=", date]
@@ -414,6 +418,7 @@ def get_holding_qty(script, date=None):
 
 @frappe.whitelist()
 def apply_bonus(script, ratio, bonus_date, date=None):
+	frappe.has_permission("Investment Portfolio", "write", throw=True)
 	ratio = flt(ratio)
 	if ratio <= 0:
 		frappe.throw(_("Ratio must be greater than 0"))
@@ -489,6 +494,7 @@ def apply_bonus(script, ratio, bonus_date, date=None):
 
 @frappe.whitelist()
 def process_split(name):
+    frappe.has_permission("Investment Portfolio", "write", name, throw=True)
     doc = frappe.get_doc("Investment Portfolio", name)
 
     if doc.docstatus != 1:
@@ -625,29 +631,3 @@ def process_split(name):
     action_doc.submit()
 
     return new_docs
-
-
-@frappe.whitelist()
-def backfill_bonus_and_split_flags():
-    frappe.db.sql("""
-        UPDATE `tabInvestment Portfolio` p
-        SET p.is_split = 1
-        WHERE ((p.split_from IS NOT NULL AND p.split_from != '')
-           OR (SELECT COUNT(*) FROM `tabInvestment Portfolio Split` sp WHERE sp.parent = p.name) > 0)
-          AND (p.is_split = 0 OR p.is_split IS NULL)
-    """)
-    frappe.db.sql("""
-        UPDATE `tabInvestment Portfolio`
-        SET is_bonus_applied = 1
-        WHERE (ratio > 0 OR bonus_date IS NOT NULL) AND (is_bonus_applied = 0 OR is_bonus_applied IS NULL)
-    """)
-    frappe.db.sql("""
-        UPDATE `tabInvestment Portfolio`
-        SET purchase_entry_price = CASE
-            WHEN ratio > 0 THEN ROUND(entry_price * (1.0 + ratio), 4)
-            ELSE entry_price
-        END
-        WHERE purchase_entry_price IS NULL OR purchase_entry_price = 0
-    """)
-    
-    return "Done"
