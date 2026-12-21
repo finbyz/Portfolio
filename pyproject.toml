@@ -3,9 +3,10 @@ name = "portfolio"
 authors = [
     { name = "Mukesh Variyani", email = "info@finbyz.tech" }
 ]
-description = "Portfolio application"
+description = "Investment Portfolio for ERPNext"
 requires-python = ">=3.10"
 readme = "README.md"
+license = { text = "GPL-3.0" }
 dynamic = ["version"]
 
 dependencies = [
