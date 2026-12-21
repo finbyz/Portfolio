@@ -2,10 +2,21 @@ from . import __version__ as app_version
 
 app_name = "portfolio"
 app_title = "Portfolio"
-app_publisher = "finbyz"
-app_description = "Portfolio"
-app_email = "info.finbyz.com"
-app_license = "MIT"
+app_publisher = "FinByz Tech Pvt. Ltd."
+app_description = "Track shares, mutual funds and ETFs your company holds, with automatic journals, bonus, split and holding reports"
+app_email = "info@finbyz.tech"
+app_license = "gpl-3.0"
+
+required_apps = ["erpnext"]
+
+add_to_apps_screen = [
+	{
+		"name": "portfolio",
+		"logo": "/assets/portfolio/images/portfolio-logo.svg",
+		"title": "Investment Portfolio",
+		"route": "/desk/portfolio-management",
+	}
+]
 
 # Includes in <head>
 # ------------------

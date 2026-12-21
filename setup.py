@@ -9,9 +9,9 @@ from portfolio import __version__ as version
 setup(
 	name="portfolio",
 	version=version,
-	description="Protfolio",
-	author="finbyz",
-	author_email="info.finbyz.com",
+	description="Investment Portfolio for ERPNext",
+	author="FinByz Tech Pvt. Ltd.",
+	author_email="info@finbyz.tech",
 	packages=find_packages(),
 	zip_safe=False,
 	include_package_data=True,

@@ -1,31 +1,69 @@
-## Portfolio
-Portfolio is a specialized tool designed to help you keep track of your investments. It allows you to organize and manage various types of assets, such as stocks, bonds, mutual funds, equity, and exchange-traded funds, in one place. This app simplifies the process of monitoring and managing your investment portfolio.
+# Investment Portfolio for ERPNext
 
-## How to use the App
+Investment Portfolio is an open-source app for ERPNext by [FinByz Tech](https://finbyz.tech/erpnext). It tracks the shares, mutual funds and ETFs your company buys with its own money, and posts every buy and sell to your books as a journal entry.
 
-1. Start by adding an "Investment Segment" and an "Investment Category".
-2. Define default accounts to be used for the investment portfolios in the company in the Investment Portfolio Accounts section. Bank Account (From where investment amount will be deducted or credited), Capital Account (Generally demat account where stock holding is kept), Investment charges Account (To debit brokerage charges), Investment Income Account (Where capital gains will be credited).
-3. Fill in the basic information, such as Segment, Category, Script (investment name), and Date of Investment in the Portfolio Investment Form.
-4. In the Entry section, provide essential details like Quantity (Stock or fund quantity purchased), Entry Price (the price at which you bought it), Entry Charges (Charges like brokerage, taxes, etc. for entry), Total Cost of Ownership (Total Amount after entry charges).
-5. If you like to provide charges to calculate the total cost of ownership, click the check box "Set Entry Charges Manually". Otherwise, the system will calculate charges based on "Total Cost of Ownership".
-6. Default accounts for investment accounting entry will be picked up automatically from the company, but you can still change them here for specific transactions.
-7. After you've entered everything, submit the information. The system will create a journal entry that credits your Bank Account and debits your Capital Account and Investment Charges.
-8. If you already have an existing Investment Portfolio, check the "Is Existing" box and then link the Journal Voucher of entry in the Entry Section.
-9. Once submitted, your investment portfolio entry status will change to "Holding".
+Full guide with screenshots: [Investment Portfolio for ERPNext](https://finbyz.tech/erpnext/apps/investment-portfolio-erpnext)
 
-### Exit Process:
-1.	When you want to sell or exit an investment in the Investment Portfolio app, you will need to give exit details against the invested or partially exited investment portfolio. 
-2.	In the Exit section, provide details like Exit Quantity (Sold quantity), Exit Price (the price at which you sold it), Exit Charges (Charges like brokerage, taxes, etc. for exit), Net Exit Amount (Total Amount after exit charges).
-3.	If you like to provide charges to calculate the total cost of ownership, click the check box "Set Exit Charges Manually". Otherwise, the system will calculate charges based on the "Net Exit Amount".
-4.	Default accounts for the exit of investment will be picked up automatically from the company, but you can still change it here for specific transactions.
-5.	Once you've filled in all the exit details, you can click on "Create Exit JV" (Journal Voucher). This action triggers the system to automatically create a journal entry. In this journal entry, the app will debit the bank account and investment charges, and credit the capital account and income account.
-6.	After you've submitted the journal entry, it will be added to the Investment Portfolio in the Investment Portfolio Segment table. 
-7.	You can also exit your investment partially at various dates and repeat this exit process against the same investment.
-8.	The status of the investment will be updated as "Exited" or "Partially Exited" based on the remaining quantity of the investment you hold.
+## Who it is for
 
-This process helps you add and manage your investments, and it automatically records your financial transactions.
+Holding companies, family-run groups and any business that invests surplus or treasury cash. If your accounts team keeps investments in a spreadsheet and posts journals by hand, this app moves that work into ERPNext, next to the rest of your accounts.
 
+## The problem it solves
 
-#### License
+Standard ERPNext has no module for investments a company holds in other companies. Share Management records who owns shares in your own company, not the securities you buy. Without an app, each purchase, sale, brokerage charge and capital gain is a manual journal, and the holding position lives outside the ERP.
 
-GPL-3.0 license
+## What the app adds
+
+- **Investment Portfolio**, a submittable document for each purchase lot: company, date, segment, category, script, quantity, entry price, entry charges and total cost of ownership. On submit it creates the entry journal: debit Capital Account and Investment Charges, credit Bank.
+- **Sales in parts.** Enter exit quantity, price, charges and date, then click **Create Exit JV**. Each sale is kept as a row in the holding's exit table (Investment Portfolio Segment) with its own journal. The app credits the Capital Account at cost, debits Bank and charges, and books the gain or loss to the Investment Income Account. Status moves from Holding to Partially Exited to Exited as the pending quantity falls.
+- **Existing holdings.** Tick **Is Existing** and link the journal you already posted, so opening positions come in without a second entry.
+- **Bonus issues.** An **Apply Bonus** button on the Investment Portfolio list takes a script, ratio and bonus date, updates quantity and average price on every open lot, and keeps the record in an **Investment Corporate Action** document.
+- **Splits.** Split one holding into new holdings, with a summary that checks amount and quantity match.
+- **Masters:** Script (code, name, benchmark), Investment Segment and Category. Equity, Mutual Funds and ETF segments and Equity and Debt categories are created on install.
+- **Default accounts on Company:** Bank, Capital, Investment Charges and Investment Income (custom fields in an Investment Portfolio Accounts section), picked up on every new lot and editable per transaction.
+- **Two reports.** *Script-Wise Portfolio Holdings Report* shows balance quantity, average price, invested value and entry charges per script, with a chart. *Script-Wise Trade Book Report* lists every buy and sell with in and out quantities, running balance, average rate and journal link.
+- **Safe cancellation.** Cancelling an exit journal removes that sale from the holding and resets the pending quantity.
+
+Everything sits in a **Portfolio Management** workspace.
+
+## Installation
+
+```bash
+cd ~/frappe-bench
+bench get-app https://github.com/finbyz/Portfolio --branch version-16
+bench --site your-site.local install-app portfolio
+```
+
+Use the branch that matches your ERPNext version (see below). On Frappe Cloud, add the app from the [Marketplace](https://cloud.frappe.io/marketplace/apps/portfolio).
+
+## Set up and first use
+
+1. Open your **Company** and fill the **Investment Portfolio Accounts** section: Bank Account, Capital Account (for example a demat or investments asset account), Investment Charges Account and Investment Income Account.
+2. Check the **Investment Segment** and **Category** lists and add any you need. Create a **Script** for each security you hold.
+3. Create a new **Investment Portfolio**: pick segment, category, script and date, then enter quantity and entry price. Charges are worked out from the total cost of ownership, or tick **Set Entry Charges Manually** to type them.
+4. Submit. The entry journal is posted and the status becomes **Holding**.
+5. When you sell, open the holding, fill the **Exit** section and click **Create Exit JV**. Repeat for each partial sale.
+6. For a bonus issue, use **Apply Bonus** on the Investment Portfolio list. For a split, use the split section on the holding.
+7. Run the **Script-Wise Portfolio Holdings Report** to see what you hold, and the **Script-Wise Trade Book Report** for the full history.
+
+## Supported versions
+
+| ERPNext | Branch |
+| --- | --- |
+| Version 16 | `version-16` (current release line, 16.0.1) |
+| Version 15 | `version-15` |
+| Version 14 | `version-14` (older, last updated 2024) |
+
+The app needs ERPNext, as it posts Journal Entries and adds fields to Company.
+
+## Licence
+
+GNU General Public License v3.0. See [license.txt](license.txt).
+
+## Documentation and support
+
+- Full guide with screenshots: [Investment Portfolio for ERPNext](https://finbyz.tech/erpnext/apps/investment-portfolio-erpnext)
+- More open-source apps: [ERPNext apps by FinByz](https://finbyz.tech/erpnext/apps)
+- Need help with setup or changes? [Contact us](https://finbyz.tech/contact)
+
+Built and maintained by [FinByz Tech](https://finbyz.tech/erpnext), an ERPNext partner founded in 2016.
