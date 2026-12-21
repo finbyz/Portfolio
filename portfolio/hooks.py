@@ -211,3 +211,14 @@ doc_events = {
 # auth_hooks = [
 #	"portfolio.auth.validate"
 # ]
+
+
+# Apps screen tile (added Dec 2026, FinByz logo set)
+add_to_apps_screen = [
+	{
+		"name": "portfolio",
+		"logo": "/assets/portfolio/images/portfolio-logo.svg",
+		"title": "Investment Portfolio",
+		"route": "/app/portfolio-management",
+	}
+]
