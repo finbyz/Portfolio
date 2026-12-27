@@ -723,7 +723,7 @@ def execute_portfolio_split(portfolio, split_ratio, split_rows):
 			},
 		)
 
-	doc.save(ignore_permissions=True)
+	doc.save()
 
 	# Execute document-level process_split
 	from portfolio.portfolio.doctype.investment_portfolio.investment_portfolio import process_split
