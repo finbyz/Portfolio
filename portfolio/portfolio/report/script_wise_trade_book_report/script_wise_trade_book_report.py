@@ -296,35 +296,12 @@ def get_data(filters):
 				opening_value = running_value
 				opening_rate = avg_rate
 				has_opening = True
+				last_opening_entry = entry
 				continue
 
 			# If this is the first visible transaction in the period and there was an opening balance
 			if from_date and has_opening and opening_qty > 0 and not visible_entries:
-				visible_entries.append({
-					"posting_date": from_date,
-					"script": scrip,
-					"script_name": script_names_map.get(scrip, scrip),
-					"voucher_type": None,
-					"voucher_no": None,
-					"transaction_type": "Opening",
-					"company": row_comp,
-					"segment": entry.get("segment"),
-					"category": entry.get("category"),
-					"holding_account": entry.get("holding_account"),
-					"in_qty": None,
-					"purchase_rate": None,
-					"in_rate": None,
-					"in_amount": None,
-					"charges": None,
-					"out_qty": None,
-					"out_rate": None,
-					"out_amount": None,
-					"balance_qty": opening_qty,
-					"balance_rate": opening_rate,
-					"balance_value": opening_value,
-					"jv_reference": None,
-					"currency": row_currency,
-				})
+				visible_entries.append(get_opening_row(entry, from_date, script_names_map, opening_qty, opening_rate, opening_value, row_comp, row_currency))
 
 			purchase_rate = None
 			if in_qty and tx_type != "Bonus":
@@ -364,6 +341,10 @@ def get_data(filters):
 				total_charges += charges
 
 			visible_entries.append(row)
+
+		# Held before the period and not traded in it: still show the opening balance
+		if has_opening and opening_qty > 0 and not visible_entries:
+			visible_entries.append(get_opening_row(last_opening_entry, from_date, script_names_map, opening_qty, opening_rate, opening_value, last_opening_entry.get("company") or comp, get_company_currency(last_opening_entry.get("company") or comp)))
 
 		if visible_entries:
 			data.extend(visible_entries)
@@ -416,6 +397,35 @@ def get_data(filters):
 	]
 
 	return data, report_summary
+
+
+def get_opening_row(entry, from_date, script_names_map, qty, rate, value, company, currency):
+	script = entry.get("script") or "Unknown"
+	return {
+		"posting_date": from_date,
+		"script": script,
+		"script_name": script_names_map.get(script, script),
+		"voucher_type": None,
+		"voucher_no": None,
+		"transaction_type": "Opening",
+		"company": company,
+		"segment": entry.get("segment"),
+		"category": entry.get("category"),
+		"holding_account": entry.get("holding_account"),
+		"in_qty": None,
+		"purchase_rate": None,
+		"in_rate": None,
+		"in_amount": None,
+		"charges": None,
+		"out_qty": None,
+		"out_rate": None,
+		"out_amount": None,
+		"balance_qty": qty,
+		"balance_rate": rate,
+		"balance_value": value,
+		"jv_reference": None,
+		"currency": currency,
+	}
 
 
 def get_all_raw_transactions(filters):
