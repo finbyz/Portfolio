@@ -305,7 +305,8 @@ class InvestmentPortfolio(Document):
 			total=0
 			for row1 in self.investment_portfolio_segment:
 				total+=flt(row1.exit_qty)
-			self.pending_qty=self.qty-total
+			# Float leftovers like 0.0000000000001 would keep the status on Partially Exited
+			self.pending_qty=flt(self.qty-total, 9)
 
 	def cancel_jv(self):
 		if self.split_from:
