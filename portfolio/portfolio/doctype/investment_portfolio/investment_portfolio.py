@@ -4,7 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe import _
-from frappe.utils import flt, nowdate, get_url_to_form
+from frappe.utils import flt, getdate, nowdate, get_url_to_form
 import erpnext
 
 class InvestmentPortfolio(Document):
@@ -102,8 +102,8 @@ class InvestmentPortfolio(Document):
 			self.exit_charges = 0.0
 
 	def validate_exit_date(self):
-		if self.posting_date > self.exit_date:
-			frappe.throw("Exit Date Cannot be Greater than Investment Date")
+		if self.exit_date and getdate(self.exit_date) < getdate(self.posting_date):
+			frappe.throw(_("Exit Date cannot be before the Date of Investment"))
 
 	def create_row_exit_jv(self):
 		if not self.bank_account:
@@ -336,6 +336,7 @@ def create_exit(exit_price, exit_qty, exit_date, exit_amount, net_exit_amount, n
 		doc.exit_qty = flt(exit_qty)
 	if exit_date:
 		doc.exit_date = exit_date
+	doc.validate_exit_date()
 	doc.calculate_exit_amount()
 	if net_exit_amount is not None and doc.set_charges == 1:
 		doc.net_exit_amount = flt(net_exit_amount, 2)
