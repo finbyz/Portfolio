@@ -6,6 +6,8 @@ from frappe import _
 from frappe.utils import flt, getdate, formatdate
 import erpnext
 
+from portfolio.portfolio.report.permissions import get_portfolio_permission_condition
+
 
 def execute(filters=None):
 	if not filters:
@@ -451,6 +453,10 @@ def get_all_raw_transactions(filters):
 	if filters.get("portfolio"):
 		conditions.append("p.name = %(portfolio)s")
 		query_params["portfolio"] = filters.get("portfolio")
+
+	permission_condition = get_portfolio_permission_condition()
+	if permission_condition:
+		conditions.append(permission_condition)
 
 	where_clause = " AND ".join(conditions)
 

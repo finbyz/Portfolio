@@ -7,6 +7,8 @@ from frappe import _
 from frappe.utils import cint, flt, getdate, nowdate
 import erpnext
 
+from portfolio.portfolio.report.permissions import get_portfolio_permission_condition
+
 
 def execute(filters=None):
 	if not filters:
@@ -303,6 +305,10 @@ def get_entry_charges_map(filters):
 		conditions.append("p.posting_date <= %(to_date)s")
 		query_params["to_date"] = filters.get("to_date")
 
+	permission_condition = get_portfolio_permission_condition()
+	if permission_condition:
+		conditions.append(permission_condition)
+
 	where_clause = " AND ".join(conditions)
 
 	records = frappe.db.sql(
@@ -363,6 +369,10 @@ def get_all_raw_transactions(filters):
 	if filters.get("category"):
 		conditions.append("p.category = %(category)s")
 		query_params["category"] = filters.get("category")
+
+	permission_condition = get_portfolio_permission_condition()
+	if permission_condition:
+		conditions.append(permission_condition)
 
 	where_clause = " AND ".join(conditions)
 
