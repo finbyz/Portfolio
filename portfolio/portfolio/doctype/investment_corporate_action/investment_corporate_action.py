@@ -102,10 +102,16 @@ class InvestmentCorporateAction(Document):
 		self.flags.ignore_links = True
 
 	def on_cancel(self):
+		self.check_lot_permissions()
 		if self.entry_type == "Bonus":
 			self.cancel_bonus_entries()
 		elif self.entry_type == "Split":
 			self.cancel_split_entries()
+
+	def check_lot_permissions(self):
+		for row in self.investment_reference:
+			if frappe.db.exists("Investment Portfolio", row.investment_portfolio):
+				frappe.has_permission("Investment Portfolio", "write", row.investment_portfolio, throw=True)
 
 	def cancel_split_entries(self):
 		self.flags.ignore_links = True
