@@ -4,7 +4,7 @@
 import json
 import frappe
 from frappe import _
-from frappe.utils import cint, flt, getdate, nowdate
+from frappe.utils import cint, flt, getdate
 import erpnext
 
 from portfolio.portfolio.report.permissions import get_portfolio_permission_condition
@@ -21,7 +21,6 @@ def execute(filters=None):
 
 
 def get_columns(filters):
-	currency = get_company_currency(filters.get("company"))
 	columns = [
 		{
 			"label": _("Company"),
@@ -136,8 +135,6 @@ def get_data(filters):
 			metadata_by_key[key]["active_holdings"].add(row.get("voucher_no"))
 
 	data = []
-	total_in_val = 0.0
-	total_out_val = 0.0
 	total_bal_qty = 0.0
 	total_bal_val = 0.0
 	active_scrips_count = 0
@@ -160,8 +157,6 @@ def get_data(filters):
 		running_val = 0.0
 		avg_rate = 0.0
 
-		scrip_in_val = 0.0
-		scrip_out_val = 0.0
 
 		for entry in entries:
 			e_date = getdate(entry.get("posting_date")) if entry.get("posting_date") else None
@@ -173,8 +168,6 @@ def get_data(filters):
 			in_amt = flt(entry.get("in_amount")) or (in_qty * in_rate)
 
 			out_qty = flt(entry.get("out_qty"))
-			out_rate = flt(entry.get("out_rate"))
-			out_amt = flt(entry.get("out_amount")) or (out_qty * out_rate)
 			cost_amt = flt(entry.get("cost_amount")) or (out_qty * flt(entry.get("entry_price")))
 
 			# Valuation update
@@ -182,7 +175,6 @@ def get_data(filters):
 				running_qty += in_qty
 				running_val += in_amt
 				avg_rate = running_val / running_qty if running_qty > 0 else 0.0
-				scrip_in_val += in_amt
 			elif out_qty > 0:
 				cost_basis = cost_amt if cost_amt > 0 else (out_qty * avg_rate)
 				running_qty -= out_qty
@@ -195,7 +187,6 @@ def get_data(filters):
 					if running_val < 0:
 						running_val = 0.0
 					avg_rate = running_val / running_qty if running_qty > 0 else 0.0
-				scrip_out_val += out_amt
 
 		# Final balance calculation till to_date
 		bal_qty = running_qty
@@ -236,8 +227,6 @@ def get_data(filters):
 
 		data.append(row)
 
-		total_in_val += scrip_in_val
-		total_out_val += scrip_out_val
 		total_bal_qty += bal_qty
 		total_bal_val += bal_val
 		if bal_qty > 0:
@@ -261,18 +250,6 @@ def get_data(filters):
 			"datatype": "Currency",
 			"currency": company_currency,
 		},
-		# {
-		# 	"value": total_in_val,
-		# 	"label": _("Total Inward Value"),
-		# 	"datatype": "Currency",
-		# 	"currency": company_currency,
-		# },
-		# {
-		# 	"value": total_out_val,
-		# 	"label": _("Total Outward Value"),
-		# 	"datatype": "Currency",
-		# 	"currency": company_currency,
-		# },
 	]
 
 	return data, report_summary

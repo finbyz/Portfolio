@@ -3,7 +3,7 @@
 
 import frappe
 from frappe import _
-from frappe.utils import flt, getdate, formatdate
+from frappe.utils import flt, getdate
 import erpnext
 
 from portfolio.portfolio.report.permissions import get_portfolio_permission_condition
@@ -20,7 +20,6 @@ def execute(filters=None):
 
 
 def get_columns(filters):
-	currency = get_company_currency(filters.get("company"))
 	return [
 		{
 			"label": _("Date"),
