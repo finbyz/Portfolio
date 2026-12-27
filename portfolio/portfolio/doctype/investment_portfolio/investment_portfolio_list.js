@@ -13,7 +13,7 @@ frappe.listview_settings['Investment Portfolio'] = {
             return [__("Holding"), "orange", "status,=,Holding"];
         }
         if(doc.pending_qty == 0){
-            return [__("Exited"), "grey", "status,=, Exited"];
+            return [__("Exited"), "grey", "status,=,Exited"];
         }
         if(doc.qty!=doc.pending_qty){
             return [__("Partially Exited"), "red", "status,=,Partially Exited"];
