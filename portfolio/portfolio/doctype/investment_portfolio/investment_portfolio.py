@@ -350,7 +350,7 @@ class InvestmentPortfolio(Document):
 				if jv_doc.docstatus == 1:
 					jv_doc.cancel()
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def create_exit(exit_price, exit_qty, exit_date, exit_amount, net_exit_amount, name, jv_of_exit=None):
 	frappe.has_permission("Journal Entry", "create", throw=True)
 	frappe.has_permission("Investment Portfolio", "write", name, throw=True)
@@ -418,7 +418,7 @@ def get_holding_qty(script, date=None):
 	return sum([flt(q) for q in pending_qtys])
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def apply_bonus(script, ratio, bonus_date, date=None):
 	frappe.has_permission("Investment Portfolio", "write", throw=True)
 	ratio = flt(ratio)
@@ -495,7 +495,7 @@ def apply_bonus(script, ratio, bonus_date, date=None):
 	return updated
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def process_split(name):
     frappe.has_permission("Investment Portfolio", "write", name, throw=True)
     doc = frappe.get_doc("Investment Portfolio", name)

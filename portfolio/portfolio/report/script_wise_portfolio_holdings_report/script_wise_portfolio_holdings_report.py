@@ -669,7 +669,7 @@ def get_all_scripts():
 	return frappe.get_list("Script", fields=["name", "script_name"], order_by="script_name asc", limit_page_length=0)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def execute_portfolio_split(portfolio, split_ratio, split_rows):
 	"""
 	Executes the split for an Investment Portfolio document matching document-level logic.
