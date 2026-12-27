@@ -470,32 +470,28 @@ def get_all_raw_transactions(filters):
 		to_date_split_cond = " AND COALESCE((SELECT ca.posting_date FROM `tabInvestment Corporate Action` ca WHERE ca.split_from = p.name AND ca.entry_type = 'Split' AND ca.docstatus = 1 ORDER BY ca.posting_date DESC LIMIT 1), DATE(p.modified)) <= %(to_date)s"
 
 	# Query all submitted bonus corporate actions for matching portfolios
-	bonus_ca_records = []
-	try:
-		bonus_ca_records = frappe.db.sql(
-			f"""
-			SELECT
-				ca.name AS ca_name,
-				ca.posting_date AS ca_posting_date,
-				ref.investment_portfolio,
-				ref.bonus_qty,
-				ref.old_qty,
-				ref.new_qty,
-				ref.old_rate,
-				ref.new_rate
-			FROM `tabInvestment Corporate Action Reference` ref
-			INNER JOIN `tabInvestment Corporate Action` ca ON ca.name = ref.parent
-			INNER JOIN `tabInvestment Portfolio` p ON p.name = ref.investment_portfolio
-			WHERE ca.docstatus = 1
-				AND ca.entry_type = 'Bonus'
-				AND {where_clause}
-			ORDER BY ca.posting_date ASC, ca.creation ASC
-			""",
-			query_params,
-			as_dict=True,
-		)
-	except Exception:
-		pass
+	bonus_ca_records = frappe.db.sql(
+		f"""
+		SELECT
+			ca.name AS ca_name,
+			ca.posting_date AS ca_posting_date,
+			ref.investment_portfolio,
+			ref.bonus_qty,
+			ref.old_qty,
+			ref.new_qty,
+			ref.old_rate,
+			ref.new_rate
+		FROM `tabInvestment Corporate Action Reference` ref
+		INNER JOIN `tabInvestment Corporate Action` ca ON ca.name = ref.parent
+		INNER JOIN `tabInvestment Portfolio` p ON p.name = ref.investment_portfolio
+		WHERE ca.docstatus = 1
+			AND ca.entry_type = 'Bonus'
+			AND {where_clause}
+		ORDER BY ca.posting_date ASC, ca.creation ASC
+		""",
+		query_params,
+		as_dict=True,
+	)
 
 	bonus_by_ip = {}
 	for b in bonus_ca_records:
@@ -749,11 +745,8 @@ def get_all_raw_transactions(filters):
 			AND (p.qty - COALESCE((SELECT SUM(seg.exit_qty) FROM `tabInvestment Portfolio Segment` seg WHERE seg.parent = p.name), 0.0)) > 0.0001
 	"""
 
-	try:
-		splits = frappe.db.sql(split_query, query_params, as_dict=True)
-		entries.extend(splits)
-	except Exception:
-		pass
+	splits = frappe.db.sql(split_query, query_params, as_dict=True)
+	entries.extend(splits)
 
 	return entries
 
