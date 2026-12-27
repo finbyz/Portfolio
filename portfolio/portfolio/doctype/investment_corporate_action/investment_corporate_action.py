@@ -113,6 +113,19 @@ class InvestmentCorporateAction(Document):
 			if frappe.db.exists("Investment Portfolio", row.investment_portfolio):
 				frappe.has_permission("Investment Portfolio", "write", row.investment_portfolio, throw=True)
 
+	def check_no_later_changes(self):
+		"""Cancelling puts the old quantities back, which would wipe out a later exit or bonus."""
+		for row in self.investment_reference:
+			lot = frappe.db.get_value("Investment Portfolio", row.investment_portfolio, ["qty", "pending_qty"], as_dict=True)
+			if not lot:
+				continue
+			if abs(flt(lot.qty) - flt(row.new_qty)) > 0.0001 or abs(flt(lot.pending_qty) - flt(row.new_pending_qty)) > 0.0001:
+				frappe.throw(
+					_("Cannot cancel this Bonus. Investment Portfolio {0} was changed after it. Cancel the later exit or bonus first.").format(
+						row.investment_portfolio
+					)
+				)
+
 	def cancel_split_entries(self):
 		self.flags.ignore_links = True
 
@@ -160,6 +173,7 @@ class InvestmentCorporateAction(Document):
 		frappe.msgprint(_("Split changes reverted. Created split entries cancelled and original Investment Portfolio {0} restored.").format(self.split_from or ""))
 
 	def cancel_bonus_entries(self):
+		self.check_no_later_changes()
 		for row in self.investment_reference:
 			if not frappe.db.exists("Investment Portfolio", row.investment_portfolio):
 				continue
