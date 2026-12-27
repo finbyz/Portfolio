@@ -4,7 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe import _
-from frappe.utils import flt, date_diff, nowdate, get_url_to_form,flt
+from frappe.utils import flt, nowdate, get_url_to_form
 import erpnext
 
 class InvestmentPortfolio(Document):
@@ -60,30 +60,6 @@ class InvestmentPortfolio(Document):
 	def on_cancel(self):
 		self.set_status()
 		self.cancel_jv()
-	
-	# def before_cancel(self):
-	# 	self.unlink_split_children()
-
-	# def unlink_split_children(self):
-	# 	child_names = frappe.get_all(
-	# 		"Investment Portfolio",
-	# 		filters={"split_from": self.name},
-	# 		pluck="name"
-	# 	)
-	# 	if child_names:
-	# 		for child in child_names:
-	# 			frappe.db.set_value(
-	# 				"Investment Portfolio",
-	# 				child,
-	# 				{
-	# 					"split_from": None,
-	# 					"jv_of_entry": None,
-	# 				},
-	# 				update_modified=False,
-	# 			)
-	# 		self.flags.was_split = True
-
-	# 	self.flags.ignore_links = True
 
 	def on_update(self):
 		self.set_status()
@@ -312,9 +288,7 @@ class InvestmentPortfolio(Document):
 		jv.cheque_date = self.posting_date
 
 		try:
-			print(jv.accounts[0].cost_center)
 			jv.save()
-			print(jv.accounts[0].cost_center)
 			jv.submit()
 			self.db_set("jv_of_entry" , jv.name)
 		except Exception as e:
