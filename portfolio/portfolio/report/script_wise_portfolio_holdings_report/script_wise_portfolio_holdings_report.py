@@ -621,7 +621,7 @@ def get_holding_portfolios_for_script(script, company=None):
 	if company:
 		filters["company"] = company
 
-	portfolios = frappe.get_all(
+	portfolios = frappe.get_list(
 		"Investment Portfolio",
 		filters=filters,
 		fields=[
@@ -637,6 +637,7 @@ def get_holding_portfolios_for_script(script, company=None):
 			"holding_account",
 		],
 		order_by="posting_date asc, name asc",
+		limit_page_length=0,
 	)
 
 	valid = []
@@ -655,7 +656,7 @@ def get_all_scripts():
 	Returns list of scripts for autocomplete / selection in split rows.
 	"""
 	frappe.has_permission("Investment Portfolio", "read", throw=True)
-	return frappe.get_all("Script", fields=["name", "script_name"], order_by="script_name asc")
+	return frappe.get_list("Script", fields=["name", "script_name"], order_by="script_name asc", limit_page_length=0)
 
 
 @frappe.whitelist()

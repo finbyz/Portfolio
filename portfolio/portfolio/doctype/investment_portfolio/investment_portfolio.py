@@ -394,10 +394,11 @@ def create_exit(exit_price, exit_qty, exit_date, exit_amount, net_exit_amount, n
 @frappe.whitelist()
 def get_bonus_scripts():
 	frappe.has_permission("Investment Portfolio", "read", throw=True)
-	return frappe.get_all(
+	return frappe.get_list(
 		"Investment Portfolio",
 		filters={"status": ["in", ["Holding", "Partially Exited"]], "pending_qty": [">", 0], "docstatus": 1},
 		pluck="script",
+		limit_page_length=0,
 		distinct=True
 	)
 
@@ -408,10 +409,11 @@ def get_holding_qty(script, date=None):
 	filters = {"script": script, "status": ["in", ["Holding", "Partially Exited"]], "pending_qty": [">", 0], "docstatus": 1}
 	if date:
 		filters["posting_date"] = ["<=", date]
-	pending_qtys = frappe.get_all(
+	pending_qtys = frappe.get_list(
 		"Investment Portfolio",
 		filters=filters,
-		pluck="pending_qty"
+		pluck="pending_qty",
+		limit_page_length=0,
 	)
 	return sum([flt(q) for q in pending_qtys])
 
