@@ -230,17 +230,6 @@ frappe.ui.form.on('Investment Portfolio', {
 				};
 			});
 		}
-		// else if(frm.doc.docstatus==1){
-		// 	frm.set_df_property('qty', 'read_only', 1);
-		// 	frm.set_df_property('entry_price', 'read_only', 1);
-		// 	frm.set_df_property('holding_account', 'read_only', 1);
-		// 	frm.set_df_property('entry_amount', 'read_only', 1);
-		// 	frm.set_df_property('total_cost_of_ownership', 'read_only', 1);
-		// 	frm.set_df_property('entry_charges', 'read_only', 1);
-		// 	frm.set_df_property('funds_debited_from', 'read_only', 1);
-		// 	frm.set_df_property('investment_charges_account', 'read_only', 1);
-
-		// }
 		else{
 			frm.set_df_property('jv_of_entry', 'read_only', 1);
 		}
@@ -392,10 +381,6 @@ frappe.ui.form.on('Investment Portfolio', {
 	entry_amount:function(frm){
 		frm.trigger("cal_entry_charges")
 	},
-	// exit_amount:function(frm){
-	// 	frm.trigger("cal_exit_charges")
-	// },
-
 	total_cost_of_ownership:function(frm){
 		frm.trigger("cal_entry_charges")
 	},
@@ -465,16 +450,6 @@ frappe.ui.form.on('Investment Portfolio Split', {
         render_split_summary(frm);
     }
 });
-
-function calculate_split_row_amount(frm, cdt, cdn) {
-    let row = locals[cdt][cdn];
-    let q = flt(row.qty);
-    let p = flt(row.per_share_price);
-    if (q > 0 && p > 0) {
-        row.amount = q * p;
-        frm.refresh_field("investment_portfolio_split");
-    }
-}
 
 function render_split_summary(frm) {
     if (!frm.fields_dict.split_summary_html || !frm.fields_dict.split_summary_html.$wrapper) return;

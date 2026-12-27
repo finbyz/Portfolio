@@ -1,5 +1,3 @@
-let imports_in_progress = [];
-
 frappe.listview_settings['Investment Portfolio'] = {
 
     refresh: function (listview) {
