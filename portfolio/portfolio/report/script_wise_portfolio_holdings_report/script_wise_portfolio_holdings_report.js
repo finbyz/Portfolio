@@ -88,7 +88,7 @@ frappe.query_reports["Script-Wise Portfolio Holdings Report"] = {
 		}
 
 		if (column.fieldname === "script" && data && data.script) {
-			value = `<a href="/app/query-report/Scrip-wise%20Ledger%20Statement?script=${encodeURIComponent(data.script)}&company=${encodeURIComponent(data.company || '')}">${value}</a>`;
+			value = `<a href="/app/query-report/Script-Wise%20Trade%20Book%20Report?script=${encodeURIComponent(data.script)}&company=${encodeURIComponent(data.company || '')}">${value}</a>`;
 		}
 
 		return value;
