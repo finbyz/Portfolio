@@ -449,6 +449,7 @@ def apply_bonus(script, ratio, bonus_date, date=None):
 	updated = []
 	for row in docs:
 		doc = frappe.get_doc("Investment Portfolio", row.name)
+		doc.check_permission("write")
 		current_pending_qty = flt(doc.pending_qty)
 		current_qty = flt(doc.qty)
 		current_entry_price = flt(doc.entry_price)
