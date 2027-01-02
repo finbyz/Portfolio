@@ -1,0 +1,322 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "action_type",
+  "company",
+  "script",
+  "source_entry",
+  "cb1",
+  "posting_date",
+  "ratio",
+  "amended_from",
+  "sb_bal",
+  "balance_qty",
+  "moving_rate",
+  "cb2",
+  "balance_value",
+  "total_qty_change",
+  "sb_split",
+  "split_qty",
+  "cb_split",
+  "split_value",
+  "split_rows",
+  "sb_conversion",
+  "scrip_rows",
+  "demerger_rows",
+  "sb_preview",
+  "total_cost_before",
+  "cb_preview",
+  "total_cost_after",
+  "sb_conversions",
+  "conversions",
+  "sb_lots",
+  "lots",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "default": "SCA-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "SCA-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "action_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Action Type",
+   "options": "Bonus\nSplit\nMerger\nDemerger",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "script",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Script",
+   "options": "Script",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.action_type=='Bonus'",
+   "description": "Bonus shares per share held. 1:1 bonus is 1, 1:2 bonus is 0.5.",
+   "fieldname": "ratio",
+   "fieldtype": "Float",
+   "label": "Bonus Ratio",
+   "mandatory_depends_on": "eval:doc.action_type=='Bonus'"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Script Corporate Action",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_bal",
+   "fieldtype": "Section Break",
+   "label": "Holding On Posting Date"
+  },
+  {
+   "fieldname": "balance_qty",
+   "fieldtype": "Float",
+   "label": "Balance Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "moving_rate",
+   "fieldtype": "Float",
+   "label": "Moving Rate",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "balance_value",
+   "fieldtype": "Currency",
+   "label": "Holding Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_qty_change",
+   "fieldtype": "Float",
+   "label": "Bonus / New Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.action_type=='Split'",
+   "fieldname": "sb_split",
+   "fieldtype": "Section Break",
+   "label": "Split Into"
+  },
+  {
+   "description": "Use the same script for a face-value split, or new scripts for a demerger.",
+   "fieldname": "split_rows",
+   "fieldtype": "Table",
+   "label": "Split Rows",
+   "options": "Script Corporate Action Split"
+  },
+  {
+   "fieldname": "sb_lots",
+   "fieldtype": "Section Break",
+   "label": "Lots Affected"
+  },
+  {
+   "fieldname": "lots",
+   "fieldtype": "Table",
+   "label": "Lots",
+   "no_copy": 1,
+   "options": "Script Corporate Action Lot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "source_entry",
+   "fieldtype": "Link",
+   "label": "Split From Lot",
+   "options": "Script Entry",
+   "depends_on": "eval:doc.action_type=='Split'",
+   "description": "Set to split only this lot's pending qty. Leave empty to split the whole holding of the script."
+  },
+  {
+   "fieldname": "split_qty",
+   "fieldtype": "Float",
+   "label": "Qty Being Split",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_split",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "split_value",
+   "fieldtype": "Currency",
+   "label": "Cost Being Split",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Qty Being Split x Moving Rate. Total cost of the rows below must equal this."
+  },
+  {
+   "depends_on": "eval:in_list(['Merger','Demerger'], doc.action_type)",
+   "fieldname": "sb_conversion",
+   "fieldtype": "Section Break",
+   "label": "Merger / Demerger"
+  },
+  {
+   "fieldname": "scrip_rows",
+   "fieldtype": "Table",
+   "label": "Old Scrips",
+   "options": "Script Corporate Action Scrip",
+   "description": "One row per old scrip merging into the new scrip. Ratio 2:1 means 2 new shares for every 1 old share.",
+   "depends_on": "eval:doc.action_type=='Merger'"
+  },
+  {
+   "depends_on": "eval:in_list(['Merger','Demerger'], doc.action_type)",
+   "fieldname": "sb_preview",
+   "fieldtype": "Section Break",
+   "label": "Preview",
+   "description": "Save to refresh. Entries change only on Submit."
+  },
+  {
+   "fieldname": "total_cost_before",
+   "fieldtype": "Currency",
+   "label": "Total Cost Before",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_preview",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_cost_after",
+   "fieldtype": "Currency",
+   "label": "Total Cost After",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:in_list(['Merger','Demerger'], doc.action_type)",
+   "fieldname": "sb_conversions",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "conversions",
+   "fieldtype": "Table",
+   "label": "Old Entry To New Entry",
+   "no_copy": 1,
+   "options": "Script Corporate Action Conversion",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.action_type=='Demerger'",
+   "fieldname": "demerger_rows",
+   "fieldtype": "Table",
+   "label": "Resulting Scrips",
+   "options": "Script Corporate Action Demerger",
+   "description": "One row per scrip after the demerger, with its ratio and Cost %. Keep the old scrip at 1 : 1. Cost % must total 100."
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-25 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Script Corporate Action",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "script",
+ "track_changes": 1
+}

@@ -1,0 +1,332 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-27 10:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "script",
+  "currency",
+  "cb1",
+  "exit_date",
+  "available_qty",
+  "moving_rate_preview",
+  "sb_exit",
+  "exit_qty",
+  "exit_price",
+  "exit_amount",
+  "cb2",
+  "set_charges",
+  "exit_charges",
+  "net_exit_amount",
+  "sb_acc",
+  "bank_account",
+  "holding_account",
+  "investment_charges_account",
+  "cb3",
+  "profit_account",
+  "sb_cost",
+  "cost_rate",
+  "cost_amount",
+  "charges_in_proceeds",
+  "cb4",
+  "profit_loss",
+  "jv_of_exit",
+  "sb_lots",
+  "lots",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "SCX-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "SCX-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "script",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Script",
+   "options": "Script",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "exit_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Exit Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "available_qty",
+   "fieldtype": "Float",
+   "label": "Available Qty On Exit Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "moving_rate_preview",
+   "fieldtype": "Float",
+   "label": "Moving Rate On Exit Date",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_exit",
+   "fieldtype": "Section Break",
+   "label": "Exit Section"
+  },
+  {
+   "fieldname": "exit_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Exit Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exit_price",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Exit Price",
+   "precision": "4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "exit_amount",
+   "fieldtype": "Currency",
+   "label": "Exit Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "set_charges",
+   "fieldtype": "Check",
+   "label": "Set Exit Charges"
+  },
+  {
+   "depends_on": "set_charges",
+   "fieldname": "exit_charges",
+   "fieldtype": "Currency",
+   "label": "Exit Charges",
+   "options": "currency"
+  },
+  {
+   "fieldname": "net_exit_amount",
+   "fieldtype": "Currency",
+   "label": "Net Exit Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_acc",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "description": "Investment account credited with the cost. All lots used must carry this account.",
+   "fieldname": "holding_account",
+   "fieldtype": "Link",
+   "label": "Capital Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "investment_charges_account",
+   "fieldtype": "Link",
+   "label": "Investment Charges Account",
+   "mandatory_depends_on": "eval:doc.set_charges && doc.exit_charges",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Profit is credited and loss is debited to this account.",
+   "fieldname": "profit_account",
+   "fieldtype": "Link",
+   "label": "Profit / Loss on Sale Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_cost",
+   "fieldtype": "Section Break",
+   "label": "Cost And Profit (Set On Submit)"
+  },
+  {
+   "fieldname": "cost_rate",
+   "fieldtype": "Float",
+   "label": "Cost Rate (Moving Average)",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_amount",
+   "fieldtype": "Currency",
+   "label": "Cost Amount",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Copied from Portfolio Settings (Deduct Sale Charges From Proceeds) on submit.",
+   "fieldname": "charges_in_proceeds",
+   "fieldtype": "Check",
+   "label": "Charges Reduce Proceeds",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "profit_loss",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Profit / Loss",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "jv_of_exit",
+   "fieldtype": "Link",
+   "label": "JV of Exit",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_lots",
+   "fieldtype": "Section Break",
+   "label": "Lots Used (FIFO, Filled By System)"
+  },
+  {
+   "fieldname": "lots",
+   "fieldtype": "Table",
+   "label": "Lots",
+   "no_copy": 1,
+   "options": "Script Exit Lot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Script Exit",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 14:21:22.834207",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Script Exit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "script",
+ "track_changes": 1
+}

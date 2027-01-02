@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "capitalise_purchase_charges",
+  "deduct_sale_charges_from_proceeds",
+  "block_backdated_entries",
+  "sb_access",
+  "corporate_action_users"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "On: purchase charges are added to the cost of the holding, so they flow into the moving rate. Off: purchase charges are booked to the Investment Charges Account.",
+   "fieldname": "capitalise_purchase_charges",
+   "fieldtype": "Check",
+   "label": "Add Purchase Charges to Cost"
+  },
+  {
+   "default": "0",
+   "fieldname": "deduct_sale_charges_from_proceeds",
+   "fieldtype": "Check",
+   "label": "Deduct Sale Charges From Proceeds",
+   "description": "On: sale charges reduce the sale proceeds, so they flow into profit or loss. Off: sale charges are booked to the Investment Charges Account."
+  },
+  {
+   "default": "1",
+   "description": "An entry, exit or corporate action cannot be dated before the last transaction of the same script and company.",
+   "fieldname": "block_backdated_entries",
+   "fieldtype": "Check",
+   "label": "Block Back-dated Entries",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_access",
+   "fieldtype": "Section Break",
+   "label": "Merger / Demerger Access"
+  },
+  {
+   "fieldname": "corporate_action_users",
+   "fieldtype": "Table MultiSelect",
+   "label": "Allowed Users",
+   "options": "Portfolio Settings User",
+   "description": "Only these users can submit or cancel a Merger or Demerger. Leave empty to allow all users with access."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Portfolio Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

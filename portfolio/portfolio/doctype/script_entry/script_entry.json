@@ -1,0 +1,502 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-27 10:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "segment",
+  "category",
+  "script",
+  "currency",
+  "converted_from",
+  "original_purchase_date",
+  "cb1",
+  "status",
+  "posting_date",
+  "company",
+  "entry_type",
+  "is_existing",
+  "jv_of_entry",
+  "corporate_action",
+  "split_from",
+  "sb_entry",
+  "qty",
+  "entry_price",
+  "entry_amount",
+  "set_entry_charges_manually",
+  "entry_charges",
+  "total_cost_of_ownership",
+  "capitalise_charges",
+  "cost_amount",
+  "cb2",
+  "funds_debited_from",
+  "holding_account",
+  "investment_charges_account",
+  "sb_bonus",
+  "bonus_qty",
+  "total_qty",
+  "cb3",
+  "exited_qty",
+  "pending_qty",
+  "is_bonus_applied",
+  "sb_split",
+  "post_split_qty",
+  "split_date",
+  "cb_split",
+  "split",
+  "is_split",
+  "split_action",
+  "sb_split_rows",
+  "split_rows",
+  "split_summary_html",
+  "sb_exits",
+  "exits_html",
+  "amended_from",
+  "jv_auto_created"
+ ],
+ "fields": [
+  {
+   "default": "SCE-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "SCE-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "segment",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Segment",
+   "options": "Investment Segment"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Category"
+  },
+  {
+   "fieldname": "script",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Script",
+   "options": "Script",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nHolding\nPartially Exited\nExited\nCancelled",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date of Investment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Purchase",
+   "fieldname": "entry_type",
+   "fieldtype": "Select",
+   "label": "Entry Type",
+   "options": "Purchase\nSplit\nMerger\nDemerger",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Tick for a holding already booked in accounts. Link the existing JV, or leave it blank for an opening holding. No new JV is made.",
+   "fieldname": "is_existing",
+   "fieldtype": "Check",
+   "label": "Is Existing"
+  },
+  {
+   "depends_on": "eval:doc.is_existing || doc.jv_of_entry",
+   "fieldname": "jv_of_entry",
+   "fieldtype": "Link",
+   "label": "JV of Entry",
+   "no_copy": 1,
+   "options": "Journal Entry",
+   "read_only_depends_on": "eval:!doc.is_existing"
+  },
+  {
+   "depends_on": "corporate_action",
+   "fieldname": "corporate_action",
+   "fieldtype": "Link",
+   "label": "Created By Corporate Action",
+   "no_copy": 1,
+   "options": "Script Corporate Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_entry",
+   "fieldtype": "Section Break",
+   "label": "Entry Section"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entry_price",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Entry Price",
+   "precision": "4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entry_amount",
+   "fieldtype": "Currency",
+   "label": "Entry Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "set_entry_charges_manually",
+   "fieldtype": "Check",
+   "label": "Set Entry Charges Manually"
+  },
+  {
+   "fieldname": "entry_charges",
+   "fieldtype": "Currency",
+   "label": "Entry Charges",
+   "options": "currency",
+   "read_only_depends_on": "eval:!doc.set_entry_charges_manually"
+  },
+  {
+   "fieldname": "total_cost_of_ownership",
+   "fieldtype": "Currency",
+   "label": "Total Cost Of Ownership",
+   "options": "currency",
+   "read_only_depends_on": "eval:doc.set_entry_charges_manually"
+  },
+  {
+   "default": "0",
+   "description": "Copied from Portfolio Settings (Add Purchase Charges to Cost) when the entry is saved.",
+   "fieldname": "capitalise_charges",
+   "fieldtype": "Check",
+   "label": "Charges Added To Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_amount",
+   "fieldtype": "Currency",
+   "label": "Cost Added To Holding",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "funds_debited_from",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "holding_account",
+   "fieldtype": "Link",
+   "label": "Capital Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "investment_charges_account",
+   "fieldtype": "Link",
+   "label": "Investment Charges Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "sb_bonus",
+   "fieldtype": "Section Break",
+   "label": "Bonus And Pending"
+  },
+  {
+   "fieldname": "bonus_qty",
+   "fieldtype": "Float",
+   "label": "Bonus Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_qty",
+   "fieldtype": "Float",
+   "label": "Total Qty (incl. Bonus)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exited_qty",
+   "fieldtype": "Float",
+   "label": "Exited Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pending Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_bonus_applied",
+   "fieldtype": "Check",
+   "label": "Bonus Applied",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sb_exits",
+   "fieldtype": "Section Break",
+   "label": "Exits From This Lot"
+  },
+  {
+   "fieldname": "exits_html",
+   "fieldtype": "HTML",
+   "label": "Exits"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Script Entry",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "jv_auto_created",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "JV Auto Created",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "split_from",
+   "fieldname": "split_from",
+   "fieldtype": "Link",
+   "label": "Split From",
+   "no_copy": 1,
+   "options": "Script Entry",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "sb_split",
+   "fieldtype": "Section Break",
+   "label": "Portfolio Split"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Optional, for reference only. Not matched with the row Qty.",
+   "fieldname": "post_split_qty",
+   "fieldtype": "Float",
+   "label": "Qty After Split",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only_depends_on": "eval:doc.is_split"
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Leave empty for today.",
+   "fieldname": "split_date",
+   "fieldtype": "Date",
+   "label": "Split Date",
+   "no_copy": 1,
+   "read_only_depends_on": "eval:doc.is_split"
+  },
+  {
+   "fieldname": "cb_split",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.docstatus==1 && doc.pending_qty>0 && !doc.is_split",
+   "fieldname": "split",
+   "fieldtype": "Button",
+   "label": "Split"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "is_split",
+   "fieldtype": "Check",
+   "label": "Is Split",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "split_action",
+   "description": "Created automatically by the Split button. Cancel it to undo the split.",
+   "fieldname": "split_action",
+   "fieldtype": "Link",
+   "label": "Split Record",
+   "no_copy": 1,
+   "options": "Script Corporate Action",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.docstatus==1",
+   "fieldname": "sb_split_rows",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "split_rows",
+   "fieldtype": "Table",
+   "label": "Script Entry Split",
+   "no_copy": 1,
+   "options": "Script Corporate Action Split",
+   "read_only_depends_on": "eval:doc.is_split"
+  },
+  {
+   "fieldname": "split_summary_html",
+   "fieldtype": "HTML",
+   "label": "Split Summary"
+  },
+  {
+   "depends_on": "converted_from",
+   "fieldname": "converted_from",
+   "fieldtype": "Link",
+   "label": "Converted From",
+   "options": "Script Entry",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "original_purchase_date",
+   "fieldname": "original_purchase_date",
+   "fieldtype": "Date",
+   "label": "Original Purchase Date",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [
+  {
+   "group": "Exits",
+   "link_doctype": "Script Exit",
+   "link_fieldname": "script_entry",
+   "parent_doctype": "Script Exit",
+   "table_fieldname": "lots"
+  },
+  {
+   "group": "Corporate Actions",
+   "link_doctype": "Script Corporate Action",
+   "link_fieldname": "script_entry",
+   "parent_doctype": "Script Corporate Action",
+   "table_fieldname": "lots"
+  }
+ ],
+ "modified": "2026-12-23 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Script Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "script",
+ "track_changes": 1
+}

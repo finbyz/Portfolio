@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "script",
+  "share_ratio",
+  "new_shares",
+  "old_shares",
+  "holding_qty",
+  "entitlement",
+  "new_qty",
+  "dropped_fraction",
+  "new_cost"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "script",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Old Scrip",
+   "options": "Script",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "share_ratio",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Ratio (New : Old)",
+   "description": "Filled from New Ratio and Old Ratio. 2 : 1 means 2 new shares for every 1 old share.",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "new_shares",
+   "fieldtype": "Float",
+   "label": "New Ratio",
+   "reqd": 1,
+   "description": "New shares received for every Old Ratio shares held. For 2 : 1 enter New Ratio 2 and Old Ratio 1.",
+   "columns": 1,
+   "in_list_view": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "old_shares",
+   "fieldtype": "Float",
+   "label": "Old Ratio",
+   "reqd": 1,
+   "columns": 1,
+   "in_list_view": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "holding_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Old Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entitlement",
+   "fieldtype": "Float",
+   "label": "Entitlement",
+   "read_only": 1,
+   "description": "New qty before rounding down."
+  },
+  {
+   "columns": 1,
+   "fieldname": "new_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "New Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dropped_fraction",
+   "fieldtype": "Float",
+   "label": "Fraction Dropped",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "new_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "New Cost",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-25 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Script Corporate Action Scrip",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "script_entry",
+  "pending_before",
+  "qty_change",
+  "pending_after"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "script_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Script Entry",
+   "options": "Script Entry",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "pending_before",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pending Before",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "qty_change",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty Change",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "pending_after",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Pending After",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-27 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Script Corporate Action Lot",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

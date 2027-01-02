@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "old_script",
+  "old_entry",
+  "original_purchase_date",
+  "old_qty",
+  "old_cost",
+  "new_script",
+  "entitlement",
+  "new_qty",
+  "new_rate",
+  "new_cost",
+  "new_entry"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "old_script",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Old Script",
+   "options": "Script",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "old_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Old Entry",
+   "options": "Script Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "original_purchase_date",
+   "fieldtype": "Date",
+   "label": "Original Purchase Date",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "old_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Old Qty",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "old_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Old Cost",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "new_script",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "New Script",
+   "options": "Script",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entitlement",
+   "fieldtype": "Float",
+   "label": "Entitlement",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "new_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "New Qty",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "new_rate",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "New Rate",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "new_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "New Cost",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "new_entry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "New Entry",
+   "options": "Script Entry",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Portfolio",
+ "name": "Script Corporate Action Conversion",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

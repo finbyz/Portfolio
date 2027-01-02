@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "field:script_name",
  "creation": "2026-09-15 21:21:17.881746",
@@ -9,7 +10,14 @@
   "script_code",
   "script_name",
   "column_break_xjik",
-  "benchmark"
+  "benchmark",
+  "balance_section",
+  "balance_qty",
+  "moving_rate",
+  "column_break_bal",
+  "holding_value",
+  "holdings_tab",
+  "holdings_html"
  ],
  "fields": [
   {
@@ -31,12 +39,56 @@
    "fieldname": "benchmark",
    "fieldtype": "Data",
    "label": "Benchmark"
+  },
+  {
+   "fieldname": "balance_section",
+   "fieldtype": "Section Break",
+   "label": "Balance"
+  },
+  {
+   "description": "All companies. Updated by Script Entry, Script Exit and Script Corporate Action.",
+   "fieldname": "balance_qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Balance Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Holding value divided by balance qty, all companies together. The Holdings tab shows it per company.",
+   "fieldname": "moving_rate",
+   "fieldtype": "Float",
+   "label": "Moving Rate",
+   "no_copy": 1,
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holding_value",
+   "fieldtype": "Currency",
+   "label": "Holding Value",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "holdings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Holdings"
+  },
+  {
+   "fieldname": "holdings_html",
+   "fieldtype": "HTML",
+   "label": "Open Lots"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-21 15:24:53.380664",
+ "modified": "2026-12-08 14:19:36.502902",
  "modified_by": "Administrator",
  "module": "Portfolio",
  "name": "Script",
@@ -52,6 +104,30 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Academics User",
    "share": 1,
    "write": 1
   }

@@ -78,6 +78,9 @@ doctype_js = {
 # before_install = "portfolio.create_segment_for_portfolio.before_install"
 after_install = "portfolio.create_doc.create_document.after_install"
 
+# Merger / Demerger access (Portfolio Settings > Allowed Users), used to hide the list buttons
+extend_bootinfo = "portfolio.portfolio.doctype.script_corporate_action.script_corporate_action.extend_bootinfo"
+
 # Uninstallation
 # ------------
 
