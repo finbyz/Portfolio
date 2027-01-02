@@ -1,7 +1,7 @@
 {
  "app": "portfolio",
  "charts": [],
- "content": "[{\"id\":\"Do0yZ1Dlv5\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Portfolio Management</b></span>\",\"col\":12}},{\"id\":\"9fr5vgua37\",\"type\":\"card\",\"data\":{\"card_name\":\"Documents\",\"col\":4}},{\"id\":\"pmRpts0001\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "content": "[{\"id\":\"Do0yZ1Dlv5\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Portfolio Management</b></span>\",\"col\":12}},{\"id\":\"9fr5vgua37\",\"type\":\"card\",\"data\":{\"card_name\":\"Documents\",\"col\":4}},{\"id\":\"pmRpts0001\",\"type\":\"card\",\"data\":{\"card_name\":\"Portfolio Management Report\",\"col\":4}}]",
  "creation": "2023-09-11 05:35:26.573176",
  "custom_blocks": [],
  "docstatus": 0,
@@ -105,7 +105,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Reports",
+   "label": "Portfolio Management Report",
    "link_count": 2,
    "link_type": "DocType",
    "onboard": 0,
@@ -132,7 +132,7 @@
    "type": "Link"
   }
  ],
- "modified": "2027-01-02 14:00:00.000000",
+ "modified": "2027-01-02 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Portfolio",
  "name": "Portfolio Management",
