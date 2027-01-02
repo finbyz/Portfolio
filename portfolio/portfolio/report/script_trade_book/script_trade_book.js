@@ -30,7 +30,7 @@ frappe.query_reports["Script Trade Book"] = {
 	},
 };
 
-// Same colours as the Script-Wise Trade Book Report (Investment Portfolio flow)
+// Colour per transaction type
 const TYPE_PILLS = {
 	Opening: { cls: "blue" },
 	Purchase: { cls: "green" },

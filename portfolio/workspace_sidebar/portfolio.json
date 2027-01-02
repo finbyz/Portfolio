@@ -86,21 +86,6 @@
    "collapsible": 1,
    "docstatus": 0,
    "doctype": "Workspace Sidebar Item",
-   "icon": "book-text",
-   "indent": 0,
-   "keep_closed": 0,
-   "label": "Investment Portfolio",
-   "link_to": "Investment Portfolio",
-   "link_type": "DocType",
-   "show_arrow": 0,
-   "type": "Link",
-   "idx": 6
-  },
-  {
-   "child": 0,
-   "collapsible": 1,
-   "docstatus": 0,
-   "doctype": "Workspace Sidebar Item",
    "icon": "database",
    "indent": 0,
    "keep_closed": 0,
@@ -109,7 +94,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 7
+   "idx": 6
   },
   {
    "child": 0,
@@ -124,7 +109,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 8
+   "idx": 7
   },
   {
    "child": 0,
@@ -139,7 +124,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 9
+   "idx": 8
   },
   {
    "child": 0,
@@ -154,7 +139,7 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Section Break",
-   "idx": 10
+   "idx": 9
   },
   {
    "child": 1,
@@ -169,7 +154,7 @@
    "link_type": "Report",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 11
+   "idx": 10
   },
   {
    "child": 1,
@@ -184,10 +169,10 @@
    "link_type": "Report",
    "show_arrow": 0,
    "type": "Link",
-   "idx": 12
+   "idx": 11
   }
  ],
- "modified": "2027-01-02 12:00:00.000000",
+ "modified": "2027-01-02 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Portfolio",
  "name": "Portfolio",

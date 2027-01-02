@@ -3,7 +3,6 @@
 """
 Script Trade Book (new flow). Reads Script Ledger Entry only, so cost of sale and
 realised profit are the stored values posted in the exit JV (FR-07).
-The old Script-Wise Trade Book Report on Investment Portfolio is unchanged.
 """
 
 import frappe

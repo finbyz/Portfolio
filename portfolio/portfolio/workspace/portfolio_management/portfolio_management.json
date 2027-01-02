@@ -17,20 +17,10 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Documents",
-   "link_count": 9,
+   "link_count": 8,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Investment Portfolio",
-   "link_count": 0,
-   "link_to": "Investment Portfolio",
-   "link_type": "DocType",
-   "onboard": 1,
-   "type": "Link"
   },
   {
    "hidden": 0,
@@ -142,7 +132,7 @@
    "type": "Link"
   }
  ],
- "modified": "2027-01-02 11:00:00.000000",
+ "modified": "2027-01-02 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Portfolio",
  "name": "Portfolio Management",

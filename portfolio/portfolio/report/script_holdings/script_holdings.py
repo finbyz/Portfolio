@@ -7,7 +7,6 @@ company as on a date, with realised P&L for a period (FR-08).
 The summary compares the holding value with the GL balance of the Capital Accounts used
 by Script Entry. Until old Investment Portfolio data is moved to the new doctypes, the
 GL balance also contains the old holdings, so a difference is expected.
-The old Script-Wise Portfolio Holdings Report is unchanged.
 """
 
 import frappe
